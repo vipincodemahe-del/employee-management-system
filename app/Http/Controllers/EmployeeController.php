@@ -39,7 +39,6 @@ class EmployeeController extends Controller
     public function create(): View
     {
         return view('employees.create', [
-            'employee' => new Employee(),
             'departments' => Department::orderBy('name')->get(),
         ]);
     }
@@ -74,13 +73,16 @@ class EmployeeController extends Controller
     public function update(UpdateEmployeeRequest $request, Employee $employee): RedirectResponse
     {
         $data = $request->validated();
+        $oldPhoto = $employee->profile_photo;
 
         if ($request->hasFile('profile_photo')) {
-            $this->deletePhoto($employee->profile_photo);
             $data['profile_photo'] = $this->storePhoto($request);
         }
 
         $employee->update($data);
+        if (isset($data['profile_photo'])) {
+            $this->deletePhoto($oldPhoto);
+        }
 
         return redirect()
             ->route('employees.index')
@@ -89,8 +91,9 @@ class EmployeeController extends Controller
 
     public function destroy(Employee $employee): RedirectResponse
     {
-        $this->deletePhoto($employee->profile_photo);
+        $photo = $employee->profile_photo;
         $employee->delete();
+        $this->deletePhoto($photo);
 
         return redirect()
             ->route('employees.index')

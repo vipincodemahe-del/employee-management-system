@@ -17,7 +17,7 @@
     </div>
     <div class="form-group">
         <label for="date_of_birth">Date of Birth</label>
-        <input id="date_of_birth" type="date" name="date_of_birth" value="{{ old('date_of_birth', $employee->date_of_birth?->format('Y-m-d') ?? '') }}" required>
+        <input id="date_of_birth" type="date" name="date_of_birth" value="{{ old('date_of_birth', isset($employee) ? $employee->date_of_birth->format('Y-m-d') : '') }}" required>
         @error('date_of_birth') <div class="error">{{ $message }}</div> @enderror
     </div>
     <div class="form-group">
@@ -50,7 +50,7 @@
 </div>
 <div class="form-group">
     <label for="profile_photo">Profile Photo</label>
-    @if ($employee->photoUrl())
+    @if (isset($employee) && $employee->photoUrl())
         <p><img class="avatar" src="{{ $employee->photoUrl() }}" alt="Current photo"></p>
     @endif
     <input id="profile_photo" type="file" name="profile_photo" accept="image/*">

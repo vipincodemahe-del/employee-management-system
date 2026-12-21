@@ -2,7 +2,7 @@
 
 Standalone Laravel 12 interview project. It is **not** part of Papa Bear.
 
-Administrators can log in and manage employees and departments with full CRUD, search, pagination, validation, and file uploads.
+Administrators can log in and manage employees and departments with full CRUD, search, pagination, validation, and file uploads. Admin access is enforced by an `is_admin` database flag and route middleware.
 
 ## Features
 
@@ -13,7 +13,7 @@ Administrators can log in and manage employees and departments with full CRUD, s
 - Employee list: name, phone, age, date of birth, department name
 - Search by name, email, phone, or department
 - Pagination
-- Guest users cannot access employee or department pages
+- Guests and non-admin users cannot access employee or department pages
 
 ## Tech
 
@@ -41,6 +41,8 @@ Open http://127.0.0.1:8000
 
 - Email: `admin@example.com`
 - Password: `password`
+
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before seeding to choose the initial admin credentials. The example defaults are for local development only; set a strong password before deployment.
 
 ## Database
 
